@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>就活自己分析ツール - あなたのキャリアビジョンを可視化</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Hiragino Sans', 'Yu Gothic', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .tab.active {
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .content {
+            display: none;
+        }
+        
+        .content.active {
+            display: block;
+        }
+        
+        .form-section {
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+        
+        .form-group:hover {
+            background: #f0f2f5;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        label {
+            display: block;
+            color: #555;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        
+        .example {
+            color: #888;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            padding: 10px;
+            background: white;
+            border-left: 3px solid #667eea;
+            border-radius: 5px;
+        }
+        
+        textarea, input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            resize: vertical;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+        
+        textarea:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        textarea {
+            min-height: 100px;
+        }
+        
+        .btn-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+        
+        .result-section {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .result-title {
+            color: #667eea;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .result-content {
+            color: #333;
+            line-height: 1.8;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+        }
+        
+        .timeline {
+            margin-top: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+        }
+        
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .timeline-year {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            min-width: 120px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .timeline-content {
+            margin-left: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            flex: 1;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .priority-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .priority-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .priority-rank {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        .export-section {
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .export-btn {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            margin: 0 10px;
+        }
+        
+        .import-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f0f2f5;
+            border-radius: 10px;
+            border: 2px dashed #667eea;
+        }
+        
+        .file-input-label {
+            display: inline-block;
+            padding: 10px 20px;
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            color: #667eea;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .file-input-label:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        input[type="file"] {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .tabs {
+                flex-wrap: wrap;
+            }
+            
+            .tab {
+                flex: 1 1 auto;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 就活自己分析ツール</h1>
+        <p class="subtitle">あなたのキャリアビジョンを明確化し、理想の就職を実現しましょう</p>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('input')">📝 入力フォーム</button>
+            <button class="tab" onclick="showTab('result')">📊 分析結果</button>
+            <button class="tab" onclick="showTab('export')">💾 データ管理</button>
+        </div>
+        
+        <div id="input" class="content active">
+            <div class="form-section">
+                <h2 style="color: #667eea; margin-bottom: 20px;">自己分析項目を入力してください</h2>
+                
+                <div class="form-group">
+                    <label>1. あなたが感じている業界・社会の課題は何ですか？</label>
+                    <div class="example">例：大規模な再開発等で急変する都市空間、スクラップ＆ビルド・建物中心のまちづくり</div>
+                    <textarea id="challenge" placeholder="あなたの考えを入力してください..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>2. どのような働き方・仕事への関わり方を希望しますか？</label>
+                    <div class="example">例：公共空間を中心に既存ストックを活かし、地域の意見を形にする多主体協働型まちづくりに関わる</div>
+                    <textarea id="workstyle" placeholder="理想の働き方を具体的に..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>3. あなたの最大の強み・アピールできる点は何ですか？</label>
+                    <div class="example">例：海外経験を通じた国内外のまちづくりへの関心＋大学の都市解析や空間提案を行う幅広い視点→俯瞰力</div>
+                    <textarea id="strength" placeholder="具体的なエピソードと共に..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>4. 働く上で重要視する基準（優先順位をつけて4つ）</label>
+                    <input type="text" id="priority1" placeholder="1位（例：業務内容）" style="margin-bottom: 10px;">
+                    <input type="text" id="priority2" placeholder="2位（例：勤務先・リモート有り）" style="margin-bottom: 10px;">
+                    <input type="text" id="priority3" placeholder="3位（例：勤務形態・フレックス）" style="margin-bottom: 10px;">
+                    <input type="text" id="priority4" placeholder="4位（例：給料・福利厚生）">
+                </div>
+                
+                <div class="form-group">
+                    <label>5. キャリアプラン</label>
+                    <div class="example">短期（3-5年）</div>
+                    <textarea id="career_short" placeholder="例：拠点型まちづくり＆エリマネに関わる" style="margin-bottom: 10px;"></textarea>
+                    
+                    <div class="example">中期（5-10年）</div>
+                    <textarea id="career_mid" placeholder="例：新たな形の拠点型まちづくり、エリマネに携わる" style="margin-bottom: 10px;"></textarea>
+                    
+                    <div class="example">長期（10年以降）</div>
+                    <textarea id="career_long" placeholder="例：新たな拠点を創る仕組みの構築、研究を行う→転職も視野に"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>6. なぜこの業界を選ぶのか？</label>
+                    <textarea id="industry_reason" placeholder="業界への思いや動機を..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>7. 自分らしく働くために大切にしたいことは？</label>
+                    <textarea id="personal_values" placeholder="譲れない価値観や考え方..."></textarea>
+                </div>
+            </div>
+            
+            <div class="btn-container">
+                <button class="btn" onclick="generateResult()">分析結果を表示</button>
+            </div>
+        </div>
+        
+        <div id="result" class="content">
+            <h2 style="color: #667eea; margin-bottom: 20px;">📊 あなたの自己分析結果</h2>
+            <div id="result-content">
+                <p style="text-align: center; color: #999; padding: 40px;">まず入力フォームに記入してください</p>
+            </div>
+        </div>
+        
+        <div id="export" class="content">
+            <h2 style="color: #667eea; margin-bottom: 20px;">💾 データ管理</h2>
+            
+            <div class="import-section">
+                <h3 style="margin-bottom: 15px;">CSVファイルをインポート</h3>
+                <label for="csv-import" class="file-input-label">
+                    📁 CSVファイルを選択
+                </label>
+                <input type="file" id="csv-import" accept=".csv" onchange="importCSV(event)">
+            </div>
+            
+            <div class="export-section">
+                <h3 style="margin-bottom: 15px;">データをエクスポート</h3>
+                <button class="btn export-btn" onclick="exportToCSV()">📄 CSVでダウンロード</button>
+                <button class="btn export-btn" onclick="exportToPDF()">📑 PDFで保存（印刷）</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let analysisData = {};
+        
+        function showTab(tabName) {
+            const tabs = document.querySelectorAll('.tab');
+            const contents = document.querySelectorAll('.content');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            contents.forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+        
+        function generateResult() {
+            // データを収集
+            analysisData = {
+                challenge: document.getElementById('challenge').value,
+                workstyle: document.getElementById('workstyle').value,
+                strength: document.getElementById('strength').value,
+                priorities: [
+                    document.getElementById('priority1').value,
+                    document.getElementById('priority2').value,
+                    document.getElementById('priority3').value,
+                    document.getElementById('priority4').value
+                ],
+                career: {
+                    short: document.getElementById('career_short').value,
+                    mid: document.getElementById('career_mid').value,
+                    long: document.getElementById('career_long').value
+                },
+                industry_reason: document.getElementById('industry_reason').value,
+                personal_values: document.getElementById('personal_values').value
+            };
+            
+            // 結果を生成
+            let resultHTML = '';
+            
+            // 課題感
+            if (analysisData.challenge) {
+                resultHTML += `
+                    <div class="result-section">
+                        <h3 class="result-title">🎯 あなたが認識している課題</h3>
+                        <div class="result-content">${analysisData.challenge}</div>
+                    </div>
+                `;
+            }
+            
+            // 働き方
+            if (analysisData.workstyle) {
+                resultHTML += `
+                    <div class="result-section">
+                        <h3 class="result-title">💼 理想の働き方</h3>
+                        <div class="result-content">${analysisData.workstyle}</div>
+                    </div>
+                `;
+            }
+            
+            // 強み
+            if (analysisData.strength) {
+                resultHTML += `
+                    <div class="result-section">
+                        <h3 class="result-title">⭐ あなたの強み・アピールポイント</h3>
+                        <div class="result-content">${analysisData.strength}</div>
+                    </div>
+                `;
+            }
+            
+            // 優先順位
+            const validPriorities = analysisData.priorities.filter(p => p);
+            if (validPriorities.length > 0) {
+                resultHTML += `
+                    <div class="result-section">
+                        <h3 class="result-title">📊 働く上での優先順位</h3>
+                        <ul class="priority-list">
+                `;
+                validPriorities.forEach((priority, index) => {
+                    resultHTML += `
+                        <li class="priority-item">
+                            <div class="priority-rank">${index + 1}</div>
+                            <div>${priority}</div>
+                        </li>
+                    `;
+                });
+                resultHTML += '</ul></div>';
+            }
+            
+            // キャリアプラン
+            if (analysisData.career.short || analysisData.career.mid || analysisData.career.long) {
+                resultHTML += `
+                    <div class="result-section">
+                        <h3 class="result-title">🚀 キャリアプラン</h3>
+                        <div class="timeline">
+                `;
+                
+                if (analysisData.career.short) {
+                    resultHTML += `
+                        <div class="timeline-item">
+                            <div class="timeline-year">3-5年後</div>
+                            <div class="timeline-content">${analysisData.career.short}</div>
+                        </div>
+                    `;
+                }
+                
+                if (analysisData.career.mid) {
+                    resultHTML += `
+                        <div class="timeline-item">
+                            <div class="timeline-year">5-10年後</div>
+                            <div class="timeline-content">${analysisData.career.mid}</div>
+                        </div>
+                    `;
+                }
+                
+                if (analysisData.career.long) {
+                    resultHTML += `
+                        <div class="timeline-item">
+                            <div class="timeline-year">10年以降</div>
+                            <div class="timeline-content">${analysisData.career.long}</div>
+                        </div>
+                    `;
+                }
+                
+                resultHTML += '</div></div>';
+            }
+            
+            // 業界への思い
+            if (analysisData.industry_reason) {
+                resultHTML += `
+                    <div class="result-section">
+                        <h3 class="result-title">🌟 業界選択の理由</h3>
+                        <div class="result-content">${analysisData.industry_reason}</div>
+                    </div>
+                `;
+            }
+            
+            // 個人の価値観
+            if (analysisData.personal_values) {
+                resultHTML += `
+                    <div class="result-section">
+                        <h3 class="result-title">💡 大切にしたい価値観</h3>
+                        <div class="result-content">${analysisData.personal_values}</div>
+                    </div>
+                `;
+            }
+            
+            if (resultHTML === '') {
+                resultHTML = '<p style="text-align: center; color: #999; padding: 40px;">入力されたデータがありません。フォームに記入してください。</p>';
+            }
+            
+            document.getElementById('result-content').innerHTML = resultHTML;
+            
+            // 結果タブに切り替え
+            document.querySelectorAll('.tab')[1].click();
+        }
+        
+        function exportToCSV() {
+            let csvContent = 'カテゴリ,内容\n';
+            csvContent += `課題感,"${analysisData.challenge || ''}"\n`;
+            csvContent += `働き方,"${analysisData.workstyle || ''}"\n`;
+            csvContent += `強み・アピールポイント,"${analysisData.strength || ''}"\n`;
+            csvContent += `優先順位1位,"${analysisData.priorities?.[0] || ''}"\n`;
+            csvContent += `優先順位2位,"${analysisData.priorities?.[1] || ''}"\n`;
+            csvContent += `優先順位3位,"${analysisData.priorities?.[2] || ''}"\n`;
+            csvContent += `優先順位4位,"${analysisData.priorities?.[3] || ''}"\n`;
+            csvContent += `キャリアプラン（3-5年）,"${analysisData.career?.short || ''}"\n`;
+            csvContent += `キャリアプラン（5-10年）,"${analysisData.career?.mid || ''}"\n`;
+            csvContent += `キャリアプラン（10年以降）,"${analysisData.career?.long || ''}"\n`;
+            csvContent += `業界選択の理由,"${analysisData.industry_reason || ''}"\n`;
+            csvContent += `大切にしたい価値観,"${analysisData.personal_values || ''}"\n`;
+            
+            // BOMを追加（Excelで日本語が文字化けしないように）
+            const bom = new Uint8Array([0xEF, 0xBB, 0xBF]);
+            const blob = new Blob([bom, csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = '就活自己分析_' + new Date().toISOString().slice(0, 10) + '.csv';
+            link.click();
+        }
+        
+        function exportToPDF() {
+            window.print();
+        }
+        
+        function importCSV(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const text = e.target.result;
+                const lines = text.split('\n');
+                
+                // CSVをパース（簡易版）
+                lines.forEach((line, index) => {
+                    if (index === 0) return; // ヘッダーをスキップ
+                    
+                    const parts = line.match(/([^,]*),(.*)$/);
+                    if (!parts) return;
+                    
+                    const category = parts[1];
+                    const value = parts[2]?.replace(/^"|"$/g, ''); // 引用符を除去
+                    
+                    // フォームに値を設定
+                    switch(category) {
+                        case '課題感':
+                            document.getElementById('challenge').value = value || '';
+                            break;
+                        case '働き方':
+                            document.getElementById('workstyle').value = value || '';
+                            break;
+                        case '強み・アピールポイント':
+                            document.getElementById('strength').value = value || '';
+                            break;
+                        case '優先順位1位':
+                            document.getElementById('priority1').value = value || '';
+                            break;
+                        case '優先順位2位':
+                            document.getElementById('priority2').value = value || '';
+                            break;
+                        case '優先順位3位':
+                            document.getElementById('priority3').value = value || '';
+                            break;
+                        case '優先順位4位':
+                            document.getElementById('priority4').value = value || '';
+                            break;
+                        case 'キャリアプラン（3-5年）':
+                            document.getElementById('career_short').value = value || '';
+                            break;
+                        case 'キャリアプラン（5-10年）':
+                            document.getElementById('career_mid').value = value || '';
+                            break;
+                        case 'キャリアプラン（10年以降）':
+                            document.getElementById('career_long').value = value || '';
+                            break;
+                        case '業界選択の理由':
+                            document.getElementById('industry_reason').value = value || '';
+                            break;
+                        case '大切にしたい価値観':
+                            document.getElementById('personal_values').value = value || '';
+                            break;
+                    }
+                });
+                
+                alert('CSVファイルを読み込みました！');
+                // 入力タブに切り替え
+                document.querySelectorAll('.tab')[0].click();
+            };
+            
+            reader.readAsText(file);
+        }
+        
+        // ローカルストレージへの自動保存機能
+        function saveToLocalStorage() {
+            const data = {
+                challenge: document.getElementById('challenge').value,
+                workstyle: document.getElementById('workstyle').value,
+                strength: document.getElementById('strength').value,
+                priority1: document.getElementById('priority1').value,
+                priority2: document.getElementById('priority2').value,
+                priority3: document.getElementById('priority3').value,
+                priority4: document.getElementById('priority4').value,
+                career_short: document.getElementById('career_short').value,
+                career_mid: document.getElementById('career_mid').value,
+                career_long: document.getElementById('career_long').value,
+                industry_reason: document.getElementById('industry_reason').value,
+                personal_values: document.getElementById('personal_values').value
+            };
+            localStorage.setItem('selfAnalysisData', JSON.stringify(data));
+        }
+        
+        // ローカルストレージからの読み込み
+        function loadFromLocalStorage() {
+            const saved = localStorage.getItem('selfAnalysisData');
+            if (!saved) return;
+            
+            const data = JSON.parse(saved);
+            document.getElementById('challenge').value = data.challenge || '';
+            document.getElementById('workstyle').value = data.workstyle || '';
+            document.getElementById('strength').value = data.strength || '';
+            document.getElementById('priority1').value = data.priority1 || '';
+            document.getElementById('priority2').value = data.priority2 || '';
+            document.getElementById('priority3').value = data.priority3 || '';
+            document.getElementById('priority4').value = data.priority4 || '';
+            document.getElementById('career_short').value = data.career_short || '';
+            document.getElementById('career_mid').value = data.career_mid || '';
+            document.getElementById('career_long').value = data.career_long || '';
+            document.getElementById('industry_reason').value = data.industry_reason || '';
+            document.getElementById('personal_values').value = data.personal_values || '';
+        }
+        
+        // 入力フィールドの変更を監視して自動保存
+        document.addEventListener('DOMContentLoaded', function() {
+            loadFromLocalStorage();
+            
+            const inputs = document.querySelectorAll('textarea, input[type="text"]');
+            inputs.forEach(input => {
+                input.addEventListener('input', saveToLocalStorage);
+            });
+        });
+    </script>
+</body>
+</html>
